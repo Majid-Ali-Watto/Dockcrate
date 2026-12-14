@@ -74,3 +74,13 @@ test('no checkout in the deploy workflow leaves the GitHub token in .git/config'
   assert.ok(checkouts.length > 0);
   for (const c of checkouts) assert.match(c.split('\n      - ')[0], /persist-credentials: false/);
 });
+
+test('the secret scan calls the central workflow pinned to a commit and never runs on pull requests', () => {
+  const wf = read('.github/workflows/full-secret-scan.yml').replace(/^\s*#.*$/gm, '');
+  const uses = [...wf.matchAll(/uses:\s*(\S+)/g)].map((m) => m[1]);
+  assert.equal(uses.length, 1);
+  assert.match(uses[0], /^Majid-Ali-Watto\/majidev-security-workflows\/\.github\/workflows\/reusable-secret-scan\.yml@[0-9a-f]{40}$/);
+  // it builds the Dockerfile on the runner: only schedule and manual runs are safe
+  assert.doesNotMatch(wf, /pull_request/);
+  assert.match(wf, /\n {2}schedule:\n/);
+});
