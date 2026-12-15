@@ -1,0 +1,3 @@
+# Paths inside the image (globs): installed dependencies and tooling, reviewed.
+/app/node_modules/**
+/opt/yarn-*/**
