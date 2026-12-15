@@ -1,0 +1,2 @@
+# Healthcheck that passes the password through the $$ELASTIC_PASSWORD variable: no secret in the file (reviewed).
+3db78ca796247f298471121de6d64411312984df:src/compose.js:curl-auth-user:83
